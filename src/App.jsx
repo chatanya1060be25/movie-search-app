@@ -12,7 +12,7 @@ const App = () => {
       setError("Please enter a movie name");
       return;
     }
-    let apikey = "ff2c67de";
+    let apikey = "7eabeacf";
     let url = `https://www.omdbapi.com/?apikey=${apikey}&s=${encodeURIComponent(search)}`;
     try {
       setLoading(true);
