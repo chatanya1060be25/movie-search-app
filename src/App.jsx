@@ -1,35 +1,41 @@
 
+
 import { useState } from "react";
 import "./App.css";
+
 const App = () => {
   const [search, setSearch] = useState("");
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
   async function searchMovie(e) {
     e.preventDefault();
+
     if (!search.trim()) {
       setError("Please enter a movie name");
       return;
     }
-    let apikey = "7eabeacf";
-    let url = `https://www.omdbapi.com/?apikey=${apikey}&s=${encodeURIComponent(search)}`;
+
+    const apikey = "7eabeacf";
+    const url = `https://www.omdbapi.com/?apikey=${apikey}&s=${encodeURIComponent(search)}`;
+
     try {
       setLoading(true);
       setError("");
       setResult(null);
+
       const res = await fetch(url);
       const data = await res.json();
+
       if (data.Response === "False") {
         throw new Error(data.Error);
       }
 
       setResult(data.Search);
-    }
-    catch (err) {
+    } catch (err) {
       setError(err.message);
-    }
-    finally {
+    } finally {
       setLoading(false);
     }
   }
@@ -57,9 +63,14 @@ const App = () => {
         {result && result.map((val) => (
           <div className="movie" key={val.imdbID}>
             <img
-              src={val.Poster !== "N/A" ? val.Poster : ""}
+              src={
+                val.Poster !== "N/A"
+                  ? val.Poster
+                  : "https://placehold.co/300x450?text=No+Poster"
+              }
               alt={val.Title}
             />
+
             <h2>{val.Title}</h2>
             <p>{val.Year}</p>
           </div>
